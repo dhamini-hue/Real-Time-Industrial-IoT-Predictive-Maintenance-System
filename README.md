@@ -1,105 +1,145 @@
-# Industrial IoT Predictive Maintenance System
+# 🚀 Industrial IoT Predictive Maintenance System
 
-A full-stack, enterprise-ready Industrial IoT Predictive Maintenance System designed to process real-time telemetry from industrial equipment, estimate Remaining Useful Life (RUL), detect anomalies using machine learning (Scikit-learn + XGBoost), and trigger automated maintenance work orders.
+An enterprise-ready **Industrial IoT Predictive Maintenance System** that monitors real-time machine telemetry, predicts equipment failures using Machine Learning, estimates Remaining Useful Life (RUL), detects anomalies, and assists maintenance teams with proactive decision-making.
 
 ---
 
-## 🏗 Tech Stack
+## ✨ Features
+
+- 📡 Real-time Industrial IoT telemetry monitoring
+- 🤖 Machine failure prediction using XGBoost
+- 📈 Remaining Useful Life (RUL) estimation
+- ⚠️ Anomaly detection and risk analysis
+- 🔔 Smart maintenance alerts
+- 📊 Interactive analytics dashboard
+- 🗄️ PostgreSQL database integration
+- 🐳 Docker-based deployment
+
+---
+
+## 🛠️ Tech Stack
 
 | Component | Technology |
-| :--- | :--- |
-| **Frontend** | React 18, Vite, Tailwind CSS, Recharts, Lucide Icons |
-| **Backend** | FastAPI (Python 3.11), Pydantic v2, SQLAlchemy 2.0 |
-| **Database** | PostgreSQL 15 |
-| **Machine Learning** | Scikit-learn, XGBoost, Pandas, NumPy, Joblib |
-| **Containerization** | Docker, Docker Compose |
+|-----------|------------|
+| Frontend | React 18, Vite, Tailwind CSS, Recharts |
+| Backend | FastAPI, Python 3.11, SQLAlchemy |
+| Database | PostgreSQL |
+| Machine Learning | Scikit-learn, XGBoost, Pandas, NumPy |
+| Deployment | Docker, Docker Compose |
 
 ---
 
-## 📁 Repository Structure
+## 📁 Project Structure
 
-```
+```text
 iiot-predictive-maintenance/
-├── backend/                  # FastAPI Backend API & ML inference engine
-│   ├── app/                  # Application source code
-│   │   ├── api/              # V1 REST API endpoints
-│   │   ├── core/             # Configuration, security, database connectors
-│   │   ├── db/               # ORM base & session definitions
-│   │   ├── models/           # SQLAlchemy database entities
-│   │   ├── schemas/          # Pydantic data schemas
-│   │   ├── services/         # Business logic layer
-│   │   └── ml/               # Model loading & inference utilities
-│   ├── tests/                # Test suite setup
-│   ├── Dockerfile            # Container build specification
-│   └── requirements.txt      # Python dependencies
-├── frontend/                 # React + Vite industrial UI dashboard
-│   ├── src/                  # React components, pages, services, hooks
-│   ├── Dockerfile            # Container build specification
-│   ├── package.json          # Node dependencies
-│   └── tailwind.config.js    # Industrial UI design token theme
-├── database/                 # PostgreSQL database schemas
-│   └── init.sql              # Database initialization & seed scripts
-├── ml_pipeline/              # ML model development & training workflow
-│   ├── dataset/              # Raw & processed sensor datasets
-│   ├── artifacts/            # Trained model weights (.joblib)
-│   ├── train_model.py        # XGBoost model training pipeline
-│   └── evaluate_model.py     # Evaluation & metrics report script
-├── docker-compose.yml        # Service orchestration file
-├── .env.example              # Environment variables template
-└── README.md                 # Project documentation
+├── backend/
+├── frontend/
+├── database/
+├── ml_pipeline/
+├── docker-compose.yml
+├── .env.example
+└── README.md
 ```
 
 ---
 
-## 🚀 Quickstart Guide
+## 🚀 Getting Started
 
-### Option 1: Docker Compose (Recommended)
+### Using Docker
 
-1. Clone the repository and navigate into the project directory:
-   ```bash
-   cd iiot-predictive-maintenance
-   ```
+```bash
+git clone https://github.com/dhamini-hue/Real-Time-Industrial-IoT-Predictive-Maintenance-System.git
 
-2. Copy the environment variable file:
-   ```bash
-   cp .env.example .env
-   ```
+cd Real-Time-Industrial-IoT-Predictive-Maintenance-System
 
-3. Spin up all services (PostgreSQL, FastAPI Backend, React Frontend):
-   ```bash
-   docker-compose up --build -d
-   ```
+cp .env.example .env
 
-4. Access the applications:
-   - **Frontend Dashboard**: `http://localhost:3000`
-   - **FastAPI OpenAPI Specs**: `http://localhost:8000/docs`
-   - **PostgreSQL Database**: `localhost:5432`
+docker-compose up --build
+```
 
----
+### Local Setup
 
-### Option 2: Local Development Setup
+#### Backend
 
-#### Backend Setup:
 ```bash
 cd backend
+
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+venv\Scripts\activate
+
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+
+uvicorn app.main:app --reload
 ```
 
-#### Frontend Setup:
+#### Frontend
+
 ```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
 
 ---
 
-## 🧪 Database & Domain Model Summary
+## 📊 Core Modules
 
-- **Devices**: Tracks industrial equipment (CNC machines, Turbines, Pumps, Compressors) with metadata, location, and operational state.
-- **Telemetry**: Stores high-frequency sensor readings (Temperature, Vibration, Pressure, RPM, Acoustic Emission).
-- **Predictions**: Stores ML model outputs including RUL (Remaining Useful Life), anomaly confidence scores, and failure risk levels.
-- **Maintenance Logs**: Manages work orders, maintenance schedules, technician assignments, and repair history.
+- Device Management
+- Real-Time Telemetry
+- Machine Failure Prediction
+- Remaining Useful Life (RUL)
+- Anomaly Detection
+- Maintenance Management
+- Alert System
+- Analytics Dashboard
+
+---
+
+## 🧠 Machine Learning Pipeline
+
+- Data Preprocessing
+- Feature Engineering
+- Data Scaling
+- XGBoost Model Training
+- Model Evaluation
+- Real-Time Prediction
+- Model Inference
+
+---
+
+## 📂 Database Modules
+
+- Devices
+- Telemetry
+- Predictions
+- Maintenance Records
+- Alerts
+- Users
+
+---
+
+## 📖 API Documentation
+
+After starting the backend:
+
+- Swagger UI: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+
+---
+
+## 📌 Future Enhancements
+
+- MQTT Integration
+- WebSocket-based Live Streaming
+- Predictive Maintenance Scheduling
+- Email & SMS Notifications
+- AWS Cloud Deployment
+- Role-Based Authentication
+- CI/CD with GitHub Actions
+
+
+GitHub: https://github.com/dhamini-hue
