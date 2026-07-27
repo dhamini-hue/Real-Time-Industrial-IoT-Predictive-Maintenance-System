@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-white;
+  }
+}
+
+/* Glassmorphism utility classes */
+.glass-card {
+  @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-xl shadow-xl;
+}

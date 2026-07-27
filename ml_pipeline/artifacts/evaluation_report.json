@@ -1,0 +1,35 @@
+{
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+        [
+            900,
+            0
+        ],
+        [
+            0,
+            100
+        ]
+    ],
+    "features": [
+        "Temperature",
+        "Pressure",
+        "Vibration",
+        "Rotational Speed",
+        "Torque",
+        "Current",
+        "Voltage",
+        "Humidity",
+        "Oil Level",
+        "Power Consumption",
+        "Mechanical_Power_Index",
+        "Thermal_Stress_Index",
+        "Electrical_Efficiency_Index",
+        "Vibration_Pressure_Ratio"
+    ],
+    "model_type": "XGBoost Classifier",
+    "dataset_samples": 5000
+}

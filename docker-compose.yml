@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: iiot_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-iiot_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iiot_password}
+      POSTGRES_DB: ${POSTGRES_DB:-iiot_predictive_maintenance}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-iiot_user} -d ${POSTGRES_DB:-iiot_predictive_maintenance}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: iiot_backend
+    restart: always
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-iiot_user}:${POSTGRES_PASSWORD:-iiot_password}@db:5432/${POSTGRES_DB:-iiot_predictive_maintenance}
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+      - SECRET_KEY=${SECRET_KEY:-iiot_secret_key_change_in_prod}
+    volumes:
+      - ./backend/app:/app/app
+      - ./ml_pipeline/artifacts:/app/ml_models
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: iiot_frontend
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:${BACKEND_PORT:-8000}/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
